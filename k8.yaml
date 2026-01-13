@@ -1,0 +1,33 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: springbootmicro
+spec:
+  selector:
+    app: springbootmicro
+  ports:
+  - protocol: TCP
+    port: 8080
+    nodePort: 30001
+  type: NodePort
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: springbootmicro
+spec:
+  selector:
+      matchLabels:
+        app: springbootmicro
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: springbootmicro
+    spec:
+      containers:
+        - name: springbootmicro
+          image: springbootmicro:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
